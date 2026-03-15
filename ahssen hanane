@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Hanane</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --light-gold: #f9e29b;
+            --deep-blue: #0a0e17;
+            --accent: #1e2a44;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, var(--accent) 0%, var(--deep-blue) 100%);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Animated Stars */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(10, 14, 23, 0.7);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .eid-title {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 0;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Beautiful Hanane Styling */
+        .name-highlight {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            color: var(--gold);
+            margin: 10px 0;
+            display: block;
+            background: linear-gradient(to right, var(--gold), var(--light-gold), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            opacity: 0.7;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .time-box {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            min-width: 60px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--light-gold);
+        }
+
+        @keyframes shine {
+            0% { background-position: 0%; }
+            100% { background-position: 400%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="star-container"></div>
+
+    <div class="container">
+        <div class="eid-title">Eid Mubarak</div>
+        <span class="name-highlight">Hanane</span>
+        <div class="subtitle">Wishing you a celebration as beautiful as you are.</div>
+        
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span>Days</div>
+            <div class="time-box"><span id="hours">00</span>Hrs</div>
+            <div class="time-box"><span id="mins">00</span>Min</div>
+            <div class="time-box"><span id="secs">00</span>Sec</div>
+        </div>
+    </div>
+
+    <script>
+        // Create Animated Stars
+        const starContainer = document.getElementById('star-container');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = 'white';
+            star.style.borderRadius = '50%';
+            star.style.boxShadow = '0 0 5px #fff';
+            star.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite`;
+            starContainer.appendChild(star);
+        }
+
+        // Countdown Logic (Set to March 30, 2026)
+        const eidDate = new Date("March 30, 2026 00:00:00").getTime();
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eidDate - now;
+
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerHTML = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
